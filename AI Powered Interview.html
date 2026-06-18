@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Interview Preparation System</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+header{
+background:#1f2937;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.container{
+width:90%;
+max-width:900px;
+margin:20px auto;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.question{
+margin:20px 0;
+}
+
+.question h3{
+margin-bottom:10px;
+}
+
+.option{
+margin:8px 0;
+}
+
+button{
+padding:10px 20px;
+background:#27ae60;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#219150;
+}
+
+.result{
+margin-top:20px;
+padding:15px;
+background:#ecfdf5;
+border-radius:10px;
+font-size:20px;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🤖 AI Powered Interview Preparation System</h1>
+<p>Practice Technical & Aptitude Questions</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<form id="quizForm">
+
+<div class="question">
+<h3>1. Which language is widely used in AI?</h3>
+<label class="option">
+<input type="radio" name="q1" value="a">
+Python
+</label><br>
+
+<label class="option">
+<input type="radio" name="q1" value="b">
+HTML
+</label>
+</div>
+
+<div class="question">
+<h3>2. What is the output of 5 + "5" in JavaScript?</h3>
+<label class="option">
+<input type="radio" name="q2" value="a">
+10
+</label><br>
+
+<label class="option">
+<input type="radio" name="q2" value="b">
+55
+</label>
+</div>
+
+<div class="question">
+<h3>3. Find the next number: 2, 4, 8, 16, ?</h3>
+<label class="option">
+<input type="radio" name="q3" value="a">
+32
+</label><br>
+
+<label class="option">
+<input type="radio" name="q3" value="b">
+24
+</label>
+</div>
+
+<div class="question">
+<h3>4. Which database uses SQL?</h3>
+<label class="option">
+<input type="radio" name="q4" value="a">
+MySQL
+</label><br>
+
+<label class="option">
+<input type="radio" name="q4" value="b">
+MongoDB
+</label>
+</div>
+
+<div class="question">
+<h3>5. HTML stands for?</h3>
+<label class="option">
+<input type="radio" name="q5" value="a">
+Hyper Text Markup Language
+</label><br>
+
+<label class="option">
+<input type="radio" name="q5" value="b">
+High Transfer Machine Language
+</label>
+</div>
+
+<br>
+
+<button type="button" onclick="submitQuiz()">
+Submit Test
+</button>
+
+</form>
+
+<div id="result" class="result" style="display:none;"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function submitQuiz(){
+
+let score = 0;
+
+const answers = {
+q1:"a",
+q2:"b",
+q3:"a",
+q4:"a",
+q5:"a"
+};
+
+for(let key in answers){
+
+let selected =
+document.querySelector(
+`input[name="${key}"]:checked`
+);
+
+if(selected && selected.value===answers[key]){
+score++;
+}
+}
+
+let percentage = (score/5)*100;
+
+let performance = "";
+
+if(percentage >= 80){
+performance = "Excellent";
+}
+else if(percentage >= 60){
+performance = "Good";
+}
+else{
+performance = "Needs Improvement";
+}
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").innerHTML=
+`
+🎯 Score: ${score}/5 <br><br>
+📊 Percentage: ${percentage}% <br><br>
+🏆 Performance: ${performance}
+`;
+}
+
+</script>
+
+</body>
+</html>
